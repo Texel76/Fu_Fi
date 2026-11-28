@@ -1,5 +1,6 @@
 import tkinter as tk
 from menu import Menu
+from seleccion_niveles import SeleccionNiveles
 from niveles.nivel1 import Nivel1
 from niveles.nivel2 import Nivel2
 from controles import controles_fu, controles_fi
@@ -25,7 +26,6 @@ class App:
 
         self.teclas = set()
         self.modo = "menu"
-        self.elementos_seleccion = []
         self.controles_fu = controles_fu
         self.controles_fi = controles_fi
         self.niveles = {
@@ -35,6 +35,7 @@ class App:
         self.nivel_actual = None
 
         self.menu = Menu(self)
+        self.seleccion = SeleccionNiveles(self)
         self.menu.mostrar()
 
         root.bind("<KeyPress>", self.tecla_abajo)
@@ -49,12 +50,7 @@ class App:
             self.nivel_actual = None
     
     def limpiar_seleccion_niveles(self):
-        for item in self.elementos_seleccion:
-            if isinstance(item, tk.Widget):
-                item.destroy()
-            else:
-                self.canvas.delete(item)
-        self.elementos_seleccion = []
+        self.seleccion.ocultar()
 
     def ir_a_menu(self):
         self.modo = "menu"
@@ -67,51 +63,7 @@ class App:
         self.ocultar_nivel_actual()
         self.limpiar_seleccion_niveles()
         self.modo = "seleccion_niveles"
-
-        w = self.ancho
-        h = self.alto
-        texto = self.canvas.create_text(
-            w // 2,
-            h // 4,
-            text="SELECCIÓN DE NIVELES",
-            fill="orange",
-            font=("Arial", 28, "bold"),
-        )
-        self.elementos_seleccion = [texto]
-
-        estilo_boton = {
-            "font": ("Arial", 16, "bold"),
-            "bg": "#000000",
-            "fg": "orange",
-            "activebackground": "orange",
-            "activeforeground": "black",
-            "relief": "flat",
-            "highlightthickness": 1,
-            "highlightbackground": "orange",
-            "padx": 24,
-            "pady": 8,
-            "cursor": "hand2",
-        }
-
-        # Un botón por cada nivel del diccionario
-        for i, numero in enumerate(self.niveles):
-            boton = tk.Button(
-                self.canvas,
-                text=f"Nivel {numero}",
-                command=lambda n=numero: self.ir_a_nivel(n),
-                **estilo_boton,
-            )
-            ventana = self.canvas.create_window(w // 2, h // 2 - 20 + i * 70, window=boton)
-            self.elementos_seleccion += [boton, ventana]
-
-        btn_volver = tk.Button(
-            self.canvas,
-            text="Volver",
-            command=self.ir_a_menu,
-            **estilo_boton,
-        )
-        win_volver = self.canvas.create_window(w // 2, h - 100, window=btn_volver)
-        self.elementos_seleccion += [btn_volver, win_volver]
+        self.seleccion.mostrar()
 
     def ir_a_nivel(self, numero):
         self.menu.ocultar()
