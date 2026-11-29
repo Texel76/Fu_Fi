@@ -60,6 +60,7 @@ class Nivel3:
             (rx(0.864), ry(0.123), rx(0.891), ry(0.185)),
             (rx(0.373), ry(0.154), rx(0.418), ry(0.169)),
             (rx(0.864), ry(0.631), rx(0.882), ry(0.923)),
+            (rx(0.873), ry(0.2), rx(0.891), ry(0.277)),
         ]
 
         self.trampolines = [
@@ -115,7 +116,7 @@ class Nivel3:
         self.pisos_fragiles = [
             PisoFragil(rx(0.225), ry(0.188), rx(0.443), ry(0.203), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
             PisoFragil(rx(0.882), ry(0.631), rx(0.982), ry(0.646), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
-            PisoFragil(rx(0.718), ry(0.369), rx(0.855), ry(0.385), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
+            PisoFragil(rx(0.718), ry(0.4), rx(0.855), ry(0.415), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
         ]
 
         self.barreras = [
@@ -141,7 +142,7 @@ class Nivel3:
             # placa jugador=fi -> barrera #4
             PlacaPresion(rx(0.909), ry(0.615), rx(0.945), ry(0.631), nombre_requerido='fi', color_base='#ef4444', color_activa='#ef4444', barrera_objetivo=self.barreras[3], un_solo_uso=True),
             # placa jugador=fufi -> barrera #5
-            PlacaPresion(rx(0.791), ry(0.354), rx(0.836), ry(0.369), nombre_requerido='fusion', color_base='#fb923c', color_activa='#fb923c', barrera_objetivo=self.barreras[4], un_solo_uso=True),
+            PlacaPresion(rx(0.8), ry(0.385), rx(0.845), ry(0.4), nombre_requerido='fusion', color_base='#fb923c', color_activa='#fb923c', barrera_objetivo=self.barreras[4], un_solo_uso=True),
         ]
 
         self.puerta = Puerta(rx(0.809), ry(0.785), rx(0.845), ry(0.923), color_borde='#78350f', color_cerrada='#a56c43', color_abierta='#ffffff', grosor_borde=3)
