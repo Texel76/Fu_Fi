@@ -103,51 +103,78 @@ class PlacaPresion:
 
 #PINCHOS
 class Pinchos:
-    def __init__(self, x1, y1, x2, y2, cantidad=5, color="#dc2626"):
+    def __init__(self, x1, y1, x2, y2, cantidad=1, color="#7f1d1d", borde="#fca5a5", rotacion=0):
         self.x1 = x1
         self.y1 = y1
         self.x2 = x2
         self.y2 = y2
-        self.cantidad = max(1, cantidad)
+        self.cantidad = max(1, int(cantidad))
         self.color = color
+        self.borde = borde
+        self.rotacion = int(rotacion) % 360
         self.items = []
 
-    def colisiona_con_bolas(self, bolas):
-        for bola in bolas:
-            toca_x = bola.x + bola.radio >= self.x1 and bola.x - bola.radio <= self.x2
-            toca_y = bola.y + bola.radio >= self.y1 and bola.y - bola.radio <= self.y2
-            if toca_x and toca_y:
-                return True
-        return False
+    def _poligonos(self):
+        ang = self.rotacion % 360
+        poligonos = []
+
+        if ang in (0, 180):
+            ancho_total = self.x2 - self.x1
+            paso = ancho_total / self.cantidad
+            for i in range(self.cantidad):
+                bx1 = self.x1 + i * paso
+                bx2 = bx1 + paso
+                cx = (bx1 + bx2) / 2
+                if ang == 0:
+                    # Punta hacia arriba
+                    pts = (bx1, self.y2, cx, self.y1, bx2, self.y2)
+                else:
+                    # Punta hacia abajo
+                    pts = (bx1, self.y1, cx, self.y2, bx2, self.y1)
+                poligonos.append(pts)
+        else:
+            alto_total = self.y2 - self.y1
+            paso = alto_total / self.cantidad
+            for i in range(self.cantidad):
+                by1 = self.y1 + i * paso
+                by2 = by1 + paso
+                cy = (by1 + by2) / 2
+                if ang == 90:
+                    # Punta hacia la derecha
+                    pts = (self.x1, by1, self.x2, cy, self.x1, by2)
+                else:
+                    # 270: punta hacia la izquierda
+                    pts = (self.x2, by1, self.x1, cy, self.x2, by2)
+                poligonos.append(pts)
+
+        return poligonos
 
     def dibujar(self, canvas):
-        if self.items:
-            return
-
-        ancho_total = self.x2 - self.x1
-        ancho_pincho = ancho_total / self.cantidad
-
-        for i in range(self.cantidad):
-            px1 = self.x1 + i * ancho_pincho
-            px2 = px1 + ancho_pincho
-            punta_x = (px1 + px2) / 2
-            triangulo = canvas.create_polygon(
-                px1,
-                self.y2,
-                punta_x,
-                self.y1,
-                px2,
-                self.y2,
-                fill=self.color,
-                outline="#fca5a5",
-                width=1,
-            )
-            self.items.append(triangulo)
+        self.borrar(canvas)
+        for pts in self._poligonos():
+            item = canvas.create_polygon(*pts, fill=self.color, outline=self.borde, width=1)
+            self.items.append(item)
 
     def borrar(self, canvas):
         for item in self.items:
             canvas.delete(item)
         self.items = []
+
+    def colisiona_con_bolas(self, bolas):
+        for bola in bolas:
+            for pts in self._poligonos():
+                xs = pts[0::2]
+                ys = pts[1::2]
+                min_x, max_x = min(xs), max(xs)
+                min_y, max_y = min(ys), max(ys)
+                if (
+                    bola.x + bola.radio * 0.75 > min_x
+                    and bola.x - bola.radio * 0.75 < max_x
+                    and bola.y + bola.radio * 0.75 > min_y
+                    and bola.y - bola.radio * 0.75 < max_y
+                ):
+                    return True
+        return False
 
 #PISO
 class PisoFragil:
