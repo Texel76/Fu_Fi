@@ -247,6 +247,7 @@ class Puerta:
 
 #BLOQUES_ACTIVADORES
 class Barrera:
+
     def __init__(self, x1, y1, x2, y2, color_relleno="#eab308", color_borde="#fef08a"):
         self.x1 = x1
         self.y1 = y1
@@ -285,3 +286,169 @@ class Barrera:
         self.borrar(canvas)
         self.dibujar(canvas)
 
+#TRAMPOLIN
+class Trampolin:
+    def __init__(
+        self,
+        x1,
+        y1,
+        x2,
+        y2,
+        impulso_base=-18.0,
+        multiplicadores=None,
+        color="#22c55e",
+        borde="#bbf7d0",
+    ):
+        self.x1 = x1
+        self.y1 = y1
+        self.x2 = x2
+        self.y2 = y2
+        self.impulso_base = impulso_base
+        self.multiplicadores = multiplicadores or {
+            "fi": 1.45,
+            "fu": 0.75,
+            "fusion": 1.0,
+        }
+        self.color = color
+        self.borde = borde
+        self.activado_timer = 0
+        self.item = None
+
+    def comprobar_y_impulsar(self, bolas):
+        impulso_aplicado = False
+
+        for bola in bolas:
+            encima_x = bola.x + bola.radio >= self.x1 and bola.x - bola.radio <= self.x2
+            toca_y = bola.y + bola.radio >= self.y1 - 6 and bola.y - bola.radio <= self.y2
+            if encima_x and toca_y and bola.vy >= 0:
+                mult = self.multiplicadores.get(bola.nombre, 1.0)
+                bola.y = self.y1 - bola.radio - 1
+                bola.vy = self.impulso_base * mult
+                bola.en_suelo = False
+                self.activado_timer = 8
+                impulso_aplicado = True
+
+        return impulso_aplicado
+
+    def dibujar(self, canvas):
+        if self.activado_timer > 0:
+            self.activado_timer -= 1
+            alto_visual = 6
+            y_arriba = self.y2 - alto_visual
+            relleno = "#4ade80"
+        else:
+            y_arriba = self.y1
+            relleno = self.color
+
+        if self.item is None:
+            self.item = canvas.create_rectangle(
+                self.x1,
+                y_arriba,
+                self.x2,
+                self.y2,
+                fill=relleno,
+                outline=self.borde,
+                width=2,
+            )
+        else:
+            canvas.coords(self.item, self.x1, y_arriba, self.x2, self.y2)
+            canvas.itemconfig(self.item, fill=relleno)
+
+    def borrar(self, canvas):
+        if self.item is not None:
+            canvas.delete(self.item)
+            self.item = None
+
+import time
+
+
+class Timer:
+    def __init__(
+        self,
+        x1,
+        y1,
+        x2,
+        y2=None,
+        segundos_limite=30,
+        color_relleno="#111827",
+        color_borde="#facc15",
+        color_texto="#facc15",
+        color_alerta="#ef4444",
+    ):
+        self.x1 = x1
+        self.y1 = y1
+        self.x2 = x2
+        self.y2 = y2 if y2 is not None else y1 + 32
+        self.segundos_limite = max(0, float(segundos_limite))
+        self.color_relleno = color_relleno
+        self.color_borde = color_borde
+        self.color_texto = color_texto
+        self.color_alerta = color_alerta
+
+        self.item_rect = None
+        self.item_texto = None
+        self._inicio = time.monotonic()
+        self.restante = self.segundos_limite
+        self.agotado = False
+
+    def reiniciar(self, canvas=None):
+        self._inicio = time.monotonic()
+        self.restante = self.segundos_limite
+        self.agotado = False
+        if canvas is not None:
+            self.dibujar(canvas)
+
+    def actualizar(self):
+        if self.segundos_limite <= 0:
+            self.restante = 0.0
+            self.agotado = False
+            return False
+
+        transcurrido = time.monotonic() - self._inicio
+        self.restante = max(0.0, self.segundos_limite - transcurrido)
+        self.agotado = self.restante <= 0.0
+        return self.agotado
+
+    def dibujar(self, canvas):
+        if self.segundos_limite <= 0:
+            self.borrar(canvas)
+            return
+
+        cx = (self.x1 + self.x2) / 2
+        cy = (self.y1 + self.y2) / 2
+        col_txt = self.color_alerta if self.restante <= 5.0 else self.color_texto
+        txt = f"{self.restante:.1f}s"
+
+        if self.item_rect is None:
+            self.item_rect = canvas.create_rectangle(
+                self.x1,
+                self.y1,
+                self.x2,
+                self.y2,
+                fill=self.color_relleno,
+                outline=self.color_borde,
+                width=2,
+            )
+        else:
+            canvas.coords(self.item_rect, self.x1, self.y1, self.x2, self.y2)
+            canvas.itemconfig(self.item_rect, fill=self.color_relleno, outline=self.color_borde)
+
+        if self.item_texto is None:
+            self.item_texto = canvas.create_text(
+                cx,
+                cy,
+                text=txt,
+                fill=col_txt,
+                font=("Arial", 11, "bold"),
+            )
+        else:
+            canvas.coords(self.item_texto, cx, cy)
+            canvas.itemconfig(self.item_texto, text=txt, fill=col_txt)
+
+    def borrar(self, canvas):
+        if self.item_rect is not None:
+            canvas.delete(self.item_rect)
+            self.item_rect = None
+        if self.item_texto is not None:
+            canvas.delete(self.item_texto)
+            self.item_texto = None
