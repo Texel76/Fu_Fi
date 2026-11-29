@@ -46,8 +46,18 @@ class EditorNiveles:
     def __init__(self, root, ancho=ANCHO_DEF, alto=ALTO_DEF):
         self.root = root
         self.root.title("Editor de Niveles - Fusión y Fisión")
-        self.w = ancho
-        self.h = alto
+        self.root.attributes("-fullscreen", True)
+        self.root.update_idletasks()
+
+        ancho_disp = self.root.winfo_width()
+        alto_disp = self.root.winfo_height()
+        if ancho_disp <= 1 or alto_disp <= 1:
+            ancho_disp = self.root.winfo_screenwidth()
+            alto_disp = self.root.winfo_screenheight()
+
+        # Deja espacio al panel izquierdo (~160px) y a la barra superior (~55px)
+        self.w = max(600, min(ancho, ancho_disp - 160)) if ancho != ANCHO_DEF else max(600, ancho_disp - 160)
+        self.h = max(400, min(alto, alto_disp - 55)) if alto != ALTO_DEF else max(400, alto_disp - 55)
 
         self.herramienta = "plataforma"
         self.jugador_actual = "fu"
@@ -69,6 +79,9 @@ class EditorNiveles:
         self._construir_ui()
         self._enlazar_eventos()
         self._loop()
+
+    def cerrar_editor(self, _event=None):
+        self.root.destroy()
 
     def _generar_estrellas(self, cantidad=65):
         self.estrellas = []
@@ -147,6 +160,20 @@ class EditorNiveles:
             pady=3,
             font=("Arial", 9, "bold"),
         ).pack(side="left", padx=4)
+
+        tk.Button(
+            barra_top,
+            text="✕",
+            command=self.cerrar_editor,
+            bg="#991b1b",
+            fg="#ffffff",
+            activebackground="#dc2626",
+            activeforeground="#ffffff",
+            relief="flat",
+            padx=10,
+            pady=2,
+            font=("Arial", 10, "bold"),
+        ).pack(side="right", padx=(6, 0))
 
         self.btn_timer = tk.Button(
             barra_top,
@@ -306,7 +333,6 @@ class EditorNiveles:
             self.tiempo_limite = int(seg)
             self._actualizar_boton_timer()
             if self.tiempo_limite > 0 and not any(o["type"] == "timer" for o in self.objetos):
-                # Crea un bloque de timer visible en la esquina superior derecha para moverlo
                 x2 = self._snap(self.w - 20)
                 x1 = x2 - 110
                 y1 = self._snap(20)
@@ -378,6 +404,7 @@ class EditorNiveles:
         self.canvas.bind("<B1-Motion>", self._on_arrastrar_izq)
         self.canvas.bind("<ButtonRelease-1>", self._on_soltar_izq)
         self.canvas.bind("<Button-3>", self._on_clic_der)
+        self.root.bind("<Escape>", self.cerrar_editor)
         self.root.bind("<Delete>", self._on_borrar_tecla)
         self.root.bind("<BackSpace>", self._on_borrar_tecla)
         self.root.bind("r", self.rotar_seleccionado_o_actual)
@@ -755,7 +782,7 @@ class EditorNiveles:
             12,
             12,
             anchor="nw",
-            text=f"Herr: {self.herramienta} | {sel_txt} | Timer: {timer_txt} | R: Rotar 90° | Clic der/Supr: Borrar",
+            text=f"Herr: {self.herramienta} | {sel_txt} | Timer: {timer_txt} | R: Rotar 90° | Esc / ✕: Salir",
             fill="#e5e7eb",
             font=("Arial", 10, "bold"),
         )
@@ -885,8 +912,8 @@ class EditorNiveles:
             if o["type"] == "pinchos":
                 rot = o.get("rotacion", 0) % 360
                 pinchos_lines.append(
-                    f"            # pinchos rotacion={rot}\n"
-                    f"            Pinchos(rx({nx1(o)}), ry({ny1(o)}), rx({nx2(o)}), ry({ny2(o)}), cantidad=1, color='#7f1d1d'),"
+                    f"            Pinchos(rx({nx1(o)}), ry({ny1(o)}), rx({nx2(o)}), ry({ny2(o)}), "
+                    f"cantidad=1, color='#7f1d1d', rotacion={rot}),"
                 )
 
         pisos = [

@@ -83,9 +83,9 @@ class SistemaJugadores:
         self.controles_fi = controles_fi
         self.dividido = False
 
-        self.fusion = Bola("fusion", x, y, radio=32, color="orange", multiplicador_salto=0.0, velocidad=3)
-        self.fu = Bola("fu", x - 35, y, radio=28, color="yellow", multiplicador_salto=0.5, velocidad=4)
-        self.fi = Bola("fi", x + 35, y, radio=15, color="red", multiplicador_salto=1.0, velocidad=6)
+        self.fusion = Bola("fusion", x, y, radio=28, color="orange", multiplicador_salto=0.0, velocidad=3)
+        self.fu = Bola("fu", x - 35, y, radio=22, color="yellow", multiplicador_salto=0.5, velocidad=4)
+        self.fi = Bola("fi", x + 35, y, radio=10, color="red", multiplicador_salto=1.0, velocidad=6)
 
     def bolas_activas(self):
         if not self.dividido:
