@@ -3,6 +3,7 @@ from menu import Menu
 from seleccion_niveles import SeleccionNiveles
 from niveles.nivel1 import Nivel1
 from niveles.nivel2 import Nivel2
+from niveles.nivel3 import Nivel3
 from controles import controles_fu, controles_fi
 
 
@@ -31,6 +32,7 @@ class App:
         self.niveles = {
             1: Nivel1(self),
             2: Nivel2(self),
+            3: Nivel3(self),
         }
         self.nivel_actual = None
 
