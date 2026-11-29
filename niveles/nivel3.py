@@ -30,18 +30,16 @@ class Nivel3:
             controles_fi=self.app.controles_fi,
         )
 
-        self.timer = Timer(rx(1.1), ry(0.015), rx(1.2), ry(0.071), segundos_limite=120)
+        self.timer = Timer(rx(0.873), ry(0.0), rx(0.973), ry(0.055), segundos_limite=40)
 
         self.plataformas_solidas = [
             (rx(0.004), ry(0.922), rx(1.204), ry(0.998)),
             (rx(0.112), ry(0.185), rx(0.219), ry(0.2)),
             (rx(0.095), ry(0.008), rx(0.227), ry(0.023)),
             (rx(0.001), ry(0.038), rx(0.01), ry(0.92)),
-            (rx(1.204), ry(0.023), rx(1.225), ry(0.995)),
             (rx(0.016), ry(0.283), rx(0.036), ry(0.915)),
             (rx(0.1), ry(0.278), rx(0.117), ry(0.862)),
             (rx(0.246), ry(0.158), rx(0.28), ry(0.174)),
-            (rx(0.363), ry(0.16), rx(0.396), ry(0.175)),
             (rx(0.22), ry(0.252), rx(0.462), ry(0.268)),
             (rx(0.064), ry(0.366), rx(0.096), ry(0.382)),
             (rx(0.041), ry(0.506), rx(0.057), ry(0.522)),
@@ -56,18 +54,17 @@ class Nivel3:
             (rx(0.559), ry(0.185), rx(0.616), ry(0.2)),
             (rx(0.173), ry(0.785), rx(0.2), ry(0.8)),
             (rx(0.755), ry(0.631), rx(0.782), ry(0.923)),
-            (rx(0.736), ry(0.185), rx(0.945), ry(0.2)),
-            (rx(0.818), ry(0.154), rx(0.864), ry(0.185)),
-            (rx(0.891), ry(0.138), rx(0.945), ry(0.185)),
-            (rx(0.964), ry(0.785), rx(0.982), ry(0.923)),
-            (rx(1.045), ry(0.785), rx(1.064), ry(0.923)),
-            (rx(1.136), ry(0.785), rx(1.2), ry(0.923)),
+            (rx(0.982), ry(0.0), rx(1.009), ry(1.0)),
+            (rx(0.736), ry(0.185), rx(0.891), ry(0.2)),
+            (rx(0.8), ry(0.154), rx(0.818), ry(0.185)),
+            (rx(0.864), ry(0.123), rx(0.891), ry(0.185)),
+            (rx(0.373), ry(0.154), rx(0.418), ry(0.169)),
+            (rx(0.864), ry(0.631), rx(0.882), ry(0.923)),
         ]
 
         self.trampolines = [
             Trampolin(rx(0.66), ry(0.237), rx(0.69), ry(0.252), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
-            Trampolin(rx(0.991), ry(0.908), rx(1.036), ry(0.923), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
-            Trampolin(rx(1.082), ry(0.908), rx(1.127), ry(0.923), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.909), ry(0.892), rx(0.955), ry(0.923), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
         ]
 
         self.pinchos = [
@@ -117,33 +114,34 @@ class Nivel3:
 
         self.pisos_fragiles = [
             PisoFragil(rx(0.225), ry(0.188), rx(0.443), ry(0.203), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
-            PisoFragil(rx(0.755), ry(0.615), rx(1.2), ry(0.631), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
+            PisoFragil(rx(0.882), ry(0.631), rx(0.982), ry(0.646), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
+            PisoFragil(rx(0.718), ry(0.369), rx(0.855), ry(0.385), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
         ]
 
         self.barreras = [
             # barrera #1 jugador=fi
             Barrera(rx(0.444), ry(0.008), rx(0.458), ry(0.18), color_relleno='#ef4444', color_borde='#fecaca'),
             # barrera #2 jugador=fu
-            Barrera(rx(0.101), ry(0.871), rx(0.118), ry(0.914), color_relleno='#eab308', color_borde='#fef08a'),
+            Barrera(rx(0.046), ry(0.532), rx(0.064), ry(0.575), color_relleno='#eab308', color_borde='#fef08a'),
             # barrera #3 jugador=fu
-            Barrera(rx(0.545), ry(0.572), rx(0.647), ry(0.588), color_relleno='#eab308', color_borde='#fef08a'),
+            Barrera(rx(0.545), ry(0.542), rx(0.647), ry(0.557), color_relleno='#eab308', color_borde='#fef08a'),
             # barrera #4 jugador=fi
-            Barrera(rx(0.945), ry(0.185), rx(1.2), ry(0.2), color_relleno='#ef4444', color_borde='#fecaca'),
+            Barrera(rx(0.891), ry(0.185), rx(0.982), ry(0.2), color_relleno='#ef4444', color_borde='#fecaca'),
             # barrera #5 jugador=fufi
-            Barrera(rx(0.864), ry(0.631), rx(0.882), ry(0.923), color_relleno='#fb923c', color_borde='#ffedd5'),
+            Barrera(rx(0.782), ry(0.677), rx(0.864), ry(0.708), color_relleno='#fb923c', color_borde='#ffedd5'),
         ]
 
         self.placas = [
             # placa jugador=fi -> barrera #1
             PlacaPresion(rx(0.041), ry(0.898), rx(0.089), ry(0.914), nombre_requerido='fi', color_base='#ef4444', color_activa='#ef4444', barrera_objetivo=self.barreras[0], un_solo_uso=True),
             # placa jugador=fu -> barrera #2
-            PlacaPresion(rx(0.465), ry(0.169), rx(0.496), ry(0.188), nombre_requerido='fu', color_base='#eab308', color_activa='#eab308', barrera_objetivo=self.barreras[1], un_solo_uso=True),
+            PlacaPresion(rx(0.374), ry(0.138), rx(0.405), ry(0.157), nombre_requerido='fu', color_base='#eab308', color_activa='#eab308', barrera_objetivo=self.barreras[1], un_solo_uso=True),
             # placa jugador=fu -> barrera #3
             PlacaPresion(rx(0.736), ry(0.169), rx(0.773), ry(0.185), nombre_requerido='fu', color_base='#eab308', color_activa='#eab308', barrera_objetivo=self.barreras[2], un_solo_uso=True),
             # placa jugador=fi -> barrera #4
-            PlacaPresion(rx(1.055), ry(0.6), rx(1.1), ry(0.615), nombre_requerido='fi', color_base='#ef4444', color_activa='#ef4444', barrera_objetivo=self.barreras[3], un_solo_uso=True),
+            PlacaPresion(rx(0.909), ry(0.615), rx(0.945), ry(0.631), nombre_requerido='fi', color_base='#ef4444', color_activa='#ef4444', barrera_objetivo=self.barreras[3], un_solo_uso=True),
             # placa jugador=fufi -> barrera #5
-            PlacaPresion(rx(0.909), ry(0.908), rx(0.955), ry(0.923), nombre_requerido='fusion', color_base='#fb923c', color_activa='#fb923c', barrera_objetivo=self.barreras[4], un_solo_uso=True),
+            PlacaPresion(rx(0.791), ry(0.354), rx(0.836), ry(0.369), nombre_requerido='fusion', color_base='#fb923c', color_activa='#fb923c', barrera_objetivo=self.barreras[4], un_solo_uso=True),
         ]
 
         self.puerta = Puerta(rx(0.809), ry(0.785), rx(0.845), ry(0.923), color_borde='#78350f', color_cerrada='#a56c43', color_abierta='#ffffff', grosor_borde=3)
