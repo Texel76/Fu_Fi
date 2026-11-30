@@ -313,7 +313,60 @@ class Barrera:
         self.borrar(canvas)
         self.dibujar(canvas)
 
+    def resolver_colision(self, bola):
+        if self.destruida:
+            return False
+
+        r = bola.radio
+        prev_x = getattr(bola, "prev_x", bola.x)
+        prev_y = getattr(bola, "prev_y", bola.y)
+
+        if (
+            bola.x + r <= self.x1
+            or bola.x - r >= self.x2
+            or bola.y + r <= self.y1
+            or bola.y - r >= self.y2
+        ):
+            return False
+
+        # Misma física de bloque sólido: arriba, abajo y costados
+        if bola.vy >= 0 and prev_y + r <= self.y1 + 6:
+            bola.y = self.y1 - r
+            bola.vy = 0.0
+            if hasattr(bola, "en_suelo"):
+                bola.en_suelo = True
+            return True
+
+        if bola.vy < 0 and prev_y - r >= self.y2 - 6:
+            bola.y = self.y2 + r
+            bola.vy = 0.0
+            return True
+
+        solape_x = min(bola.x + r, self.x2) - max(bola.x - r, self.x1)
+        solape_y = min(bola.y + r, self.y2) - max(bola.y - r, self.y1)
+
+        if solape_y < solape_x:
+            if bola.y <= (self.y1 + self.y2) / 2:
+                bola.y = self.y1 - r
+                if hasattr(bola, "en_suelo"):
+                    bola.en_suelo = True
+            else:
+                bola.y = self.y2 + r
+            bola.vy = 0.0
+        else:
+            if prev_x + r <= self.x1 + 6 or (bola.x + r - self.x1) < (self.x2 - (bola.x - r)):
+                bola.x = self.x1 - r
+            else:
+                bola.x = self.x2 + r
+            if hasattr(bola, "vx"):
+                bola.vx = 0.0
+
+        return True
+
 #TRAMPOLIN
+velocidad = 0.8
+
+
 class Trampolin:
     def __init__(
         self,
@@ -325,6 +378,7 @@ class Trampolin:
         multiplicadores=None,
         color="#22c55e",
         borde="#bbf7d0",
+        velocidad=velocidad,
     ):
         self.x1 = x1
         self.y1 = y1
@@ -338,6 +392,7 @@ class Trampolin:
         }
         self.color = color
         self.borde = borde
+        self.velocidad = velocidad
         self.activado_timer = 0
         self.item = None
 
@@ -350,7 +405,7 @@ class Trampolin:
             if encima_x and toca_y and bola.vy >= 0:
                 mult = self.multiplicadores.get(bola.nombre, 1.0)
                 bola.y = self.y1 - bola.radio - 1
-                bola.vy = self.impulso_base * mult
+                bola.vy = self.impulso_base * mult * self.velocidad
                 bola.en_suelo = False
                 self.activado_timer = 8
                 impulso_aplicado = True
