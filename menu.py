@@ -109,11 +109,11 @@ class Menu:
         for i, color in enumerate(colores):
             giro = math.radians(i * 60)
             orbita = c.create_polygon(0, 0, 0, 0, 0, 0, fill="",
-                                      outline="#8a7300", width=2, tags="menu")
+                                    outline="#8a7300", width=2, tags="menu")
             self.orbitas.append((orbita, a, b, giro))
 
             electron = c.create_oval(0, 0, 0, 0, fill=color,
-                                     outline="white", tags="menu")
+                                    outline="white", tags="menu")
             self.electrones.append(
                 (electron, a, b, giro, i * 2.1, 0.11 + i * 0.025)
             )
@@ -126,14 +126,14 @@ class Menu:
         # Núcleo: protones y neutrones (el último es el centro, naranja)
         r = radio * 0.075
         posiciones = [(-1, -0.6), (1, -0.6), (0, -1.1), (-1.1, 0.6),
-                      (1.1, 0.6), (0, 1.1), (0, 0)]
+                        (1.1, 0.6), (0, 1.1), (0, 0)]
         for i, (dx, dy) in enumerate(posiciones):
             if (dx, dy) == (0, 0):
                 color = self.NARANJA
             else:
                 color = self.AMARILLO if i % 2 == 0 else self.ROSA
             item = c.create_oval(0, 0, 0, 0, fill=color,
-                                 outline="white", tags="menu")
+                                outline="white", tags="menu")
             self.nucleo.append((item, dx * r, dy * r, r))
 
         self._mover_atomo()
@@ -176,10 +176,10 @@ class Menu:
             for dx in (-distancia, 0, distancia):
                 for dy in (-distancia, 0, distancia):
                     c.create_text(x + dx, y + dy, text=texto, fill=color,
-                                  font=fuente, tags="menu")
+                                font=fuente, tags="menu")
 
         c.create_text(x, y, text=texto, fill=self.AMARILLO,
-                      font=fuente, tags="menu")
+                    font=fuente, tags="menu")
 
     # ---------- Botones ----------
     def _rectangulo_redondeado(self, x1, y1, x2, y2, r, **opciones):

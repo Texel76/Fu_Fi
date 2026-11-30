@@ -21,13 +21,13 @@ class Nivel3:
         def ry(py):
             return int(py * self.h)
 
-<<<<<<< HEAD
+
         self.inicio_x = rx(0.129)
         self.inicio_y = ry(0.112)
-=======
+
         self.inicio_x = rx(0.5)
         self.inicio_y = ry(0.913)
->>>>>>> vercion4
+
         self.jugadores = SistemaJugadores(
             x=self.inicio_x,
             y=self.inicio_y,
@@ -35,7 +35,7 @@ class Nivel3:
             controles_fi=self.app.controles_fi,
         )
 
-<<<<<<< HEAD
+
         self.timer = Timer(rx(0.879), ry(0.012), rx(0.959), ry(0.057), segundos_limite=20)
 
         self.plataformas_solidas = [
@@ -138,7 +138,7 @@ class Nivel3:
         ]
 
         self.puerta = Puerta(rx(0.734), ry(0.63), rx(0.763), ry(0.742), color_borde='#78350f', color_cerrada='#a56c43', color_abierta='#ffffff', grosor_borde=3)
-=======
+
         self.timer = Timer(rx(0.438), ry(0.054), rx(0.527), ry(0.099), segundos_limite=200)
 
         self.plataformas_solidas = [
@@ -299,7 +299,7 @@ class Nivel3:
         ]
 
         self.puerta = Puerta(rx(0.848), ry(0.805), rx(0.902), ry(0.94), color_borde='#78350f', color_cerrada='#a56c43', color_abierta='#ffffff', grosor_borde=3)
->>>>>>> vercion4
+
 
         self._generar_estrellas(65)
 
