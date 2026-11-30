@@ -21,8 +21,8 @@ class Nivel3:
         def ry(py):
             return int(py * self.h)
 
-        self.inicio_x = rx(0.161)
-        self.inicio_y = ry(0.155)
+        self.inicio_x = rx(0.5)
+        self.inicio_y = ry(0.913)
         self.jugadores = SistemaJugadores(
             x=self.inicio_x,
             y=self.inicio_y,
@@ -30,121 +30,166 @@ class Nivel3:
             controles_fi=self.app.controles_fi,
         )
 
-        self.timer = Timer(rx(0.873), ry(0.0), rx(0.973), ry(0.055), segundos_limite=40)
+        self.timer = Timer(rx(0.438), ry(0.054), rx(0.527), ry(0.099), segundos_limite=200)
 
         self.plataformas_solidas = [
-            (rx(0.004), ry(0.922), rx(1.204), ry(0.998)),
-            (rx(0.112), ry(0.185), rx(0.219), ry(0.2)),
-            (rx(0.095), ry(0.008), rx(0.227), ry(0.023)),
-            (rx(0.001), ry(0.038), rx(0.01), ry(0.92)),
-            (rx(0.016), ry(0.283), rx(0.036), ry(0.915)),
-            (rx(0.1), ry(0.278), rx(0.117), ry(0.862)),
-            (rx(0.246), ry(0.158), rx(0.28), ry(0.174)),
-            (rx(0.22), ry(0.252), rx(0.462), ry(0.268)),
-            (rx(0.064), ry(0.366), rx(0.096), ry(0.382)),
-            (rx(0.041), ry(0.506), rx(0.057), ry(0.522)),
-            (rx(0.066), ry(0.577), rx(0.097), ry(0.592)),
-            (rx(0.04), ry(0.285), rx(0.065), ry(0.3)),
-            (rx(0.319), ry(0.16), rx(0.328), ry(0.175)),
-            (rx(0.198), ry(0.743), rx(0.215), ry(0.917)),
-            (rx(0.217), ry(0.748), rx(0.318), ry(0.763)),
-            (rx(0.43), ry(0.748), rx(0.538), ry(0.763)),
-            (rx(0.651), ry(0.749), rx(0.748), ry(0.765)),
-            (rx(0.444), ry(0.186), rx(0.508), ry(0.202)),
-            (rx(0.559), ry(0.185), rx(0.616), ry(0.2)),
-            (rx(0.173), ry(0.785), rx(0.2), ry(0.8)),
-            (rx(0.755), ry(0.631), rx(0.782), ry(0.923)),
-            (rx(0.982), ry(0.0), rx(1.009), ry(1.0)),
-            (rx(0.736), ry(0.185), rx(0.891), ry(0.2)),
-            (rx(0.8), ry(0.154), rx(0.818), ry(0.185)),
-            (rx(0.864), ry(0.123), rx(0.891), ry(0.185)),
-            (rx(0.373), ry(0.154), rx(0.418), ry(0.169)),
-            (rx(0.864), ry(0.631), rx(0.882), ry(0.923)),
+            (rx(0.0), ry(0.0), rx(0.045), ry(1.02)),
+            (rx(0.938), ry(0.0), rx(1.0), ry(1.02)),
+            (rx(0.045), ry(0.94), rx(0.938), ry(1.02)),
+            (rx(0.045), ry(0.0), rx(0.938), ry(0.027)),
+            (rx(0.804), ry(0.792), rx(0.812), ry(0.94)),
+            (rx(0.804), ry(0.765), rx(0.848), ry(0.779)),
+            (rx(0.277), ry(0.617), rx(0.321), ry(0.631)),
+            (rx(0.25), ry(0.161), rx(0.259), ry(0.483)),
+            (rx(0.143), ry(0.161), rx(0.241), ry(0.174)),
+            (rx(0.125), ry(0.081), rx(0.134), ry(0.174)),
+            (rx(0.58), ry(0.846), rx(0.625), ry(0.859)),
+            (rx(0.652), ry(0.846), rx(0.696), ry(0.859)),
+            (rx(0.804), ry(0.134), rx(0.812), ry(0.752)),
+            (rx(0.634), ry(0.282), rx(0.804), ry(0.295)),
+            (rx(0.446), ry(0.604), rx(0.598), ry(0.617)),
+            (rx(0.696), ry(0.604), rx(0.795), ry(0.617)),
+            (rx(0.589), ry(0.403), rx(0.598), ry(0.591)),
+            (rx(0.705), ry(0.067), rx(0.714), ry(0.215)),
+            (rx(0.562), ry(0.067), rx(0.696), ry(0.081)),
+            (rx(0.545), ry(0.027), rx(0.554), ry(0.081)),
+            (rx(0.821), ry(0.268), rx(0.875), ry(0.282)),
+            (rx(0.866), ry(0.389), rx(0.929), ry(0.403)),
+            (rx(0.821), ry(0.537), rx(0.884), ry(0.55)),
+            (rx(0.339), ry(0.027), rx(0.348), ry(0.483)),
+            (rx(0.098), ry(0.604), rx(0.125), ry(0.617)),
+            (rx(0.125), ry(0.309), rx(0.241), ry(0.322)),
+            (rx(0.857), ry(0.644), rx(0.938), ry(0.658)),
+            (rx(0.607), ry(0.403), rx(0.741), ry(0.416)),
+            (rx(0.429), ry(0.497), rx(0.438), ry(0.617)),
+            (rx(0.339), ry(0.497), rx(0.429), ry(0.51)),
+            (rx(0.071), ry(0.161), rx(0.125), ry(0.174)),
+            (rx(0.393), ry(0.282), rx(0.58), ry(0.295)),
+            (rx(0.357), ry(0.121), rx(0.438), ry(0.134)),
         ]
 
         self.trampolines = [
-            Trampolin(rx(0.66), ry(0.237), rx(0.69), ry(0.252), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
-            Trampolin(rx(0.909), ry(0.892), rx(0.955), ry(0.923), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.286), ry(0.604), rx(0.312), ry(0.617), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.545), ry(0.926), rx(0.571), ry(0.94), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.661), ry(0.832), rx(0.688), ry(0.846), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.741), ry(0.268), rx(0.777), ry(0.282), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.045), ry(0.926), rx(0.054), ry(0.94), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.107), ry(0.591), rx(0.116), ry(0.604), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.75), ry(0.591), rx(0.759), ry(0.604), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.518), ry(0.591), rx(0.536), ry(0.604), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.357), ry(0.483), rx(0.375), ry(0.497), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.473), ry(0.268), rx(0.482), ry(0.282), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
+            Trampolin(rx(0.597), ry(0.401), rx(0.606), ry(0.415), impulso_base=-21.0, multiplicadores={'fu': 1.25, 'fi': 1.4, 'fusion': 1.1}),
         ]
 
         self.pinchos = [
-            # pinchos rotacion=0
-            Pinchos(rx(0.233), ry(0.222), rx(0.251), ry(0.252), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.26), ry(0.22), rx(0.278), ry(0.251), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.29), ry(0.225), rx(0.308), ry(0.255), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.321), ry(0.228), rx(0.339), ry(0.258), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.38), ry(0.226), rx(0.398), ry(0.257), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.349), ry(0.225), rx(0.367), ry(0.255), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.412), ry(0.223), rx(0.43), ry(0.254), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.016), ry(0.243), rx(0.035), ry(0.274), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.099), ry(0.237), rx(0.117), ry(0.268), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.039), ry(0.468), rx(0.057), ry(0.498), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=90
-            Pinchos(rx(0.039), ry(0.689), rx(0.057), ry(0.72), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.235), ry(0.818), rx(0.284), ry(0.911), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.298), ry(0.822), rx(0.348), ry(0.912), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.37), ry(0.823), rx(0.426), ry(0.915), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.438), ry(0.82), rx(0.505), ry(0.92), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.516), ry(0.832), rx(0.587), ry(0.912), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.593), ry(0.811), rx(0.679), ry(0.912), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.685), ry(0.805), rx(0.759), ry(0.914), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.528), ry(0.223), rx(0.546), ry(0.254), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.7), ry(0.231), rx(0.718), ry(0.262), cantidad=1, color='#7f1d1d'),
-            # pinchos rotacion=0
-            Pinchos(rx(0.627), ry(0.231), rx(0.645), ry(0.262), cantidad=1, color='#7f1d1d'),
+            Pinchos(rx(0.259), ry(0.161), rx(0.277), ry(0.188), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.188), rx(0.277), ry(0.215), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.215), rx(0.277), ry(0.242), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.242), rx(0.277), ry(0.268), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.268), rx(0.277), ry(0.295), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.295), rx(0.277), ry(0.322), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.322), rx(0.277), ry(0.349), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.349), rx(0.277), ry(0.376), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.376), rx(0.277), ry(0.403), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.403), rx(0.277), ry(0.43), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.43), rx(0.277), ry(0.456), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.259), ry(0.456), rx(0.277), ry(0.483), cantidad=1, color='#7f1d1d', rotacion=90),
+            Pinchos(rx(0.321), ry(0.161), rx(0.339), ry(0.188), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.188), rx(0.339), ry(0.215), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.215), rx(0.339), ry(0.242), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.242), rx(0.339), ry(0.268), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.268), rx(0.339), ry(0.295), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.295), rx(0.339), ry(0.322), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.322), rx(0.339), ry(0.349), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.349), rx(0.339), ry(0.376), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.376), rx(0.339), ry(0.403), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.403), rx(0.339), ry(0.43), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.43), rx(0.339), ry(0.456), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.321), ry(0.456), rx(0.339), ry(0.483), cantidad=1, color='#7f1d1d', rotacion=270),
+            Pinchos(rx(0.188), ry(0.134), rx(0.205), ry(0.161), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.446), ry(0.617), rx(0.464), ry(0.644), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.464), ry(0.617), rx(0.482), ry(0.644), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.482), ry(0.617), rx(0.5), ry(0.644), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.777), ry(0.617), rx(0.795), ry(0.644), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.759), ry(0.617), rx(0.777), ry(0.644), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.741), ry(0.617), rx(0.759), ry(0.644), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.125), ry(0.322), rx(0.143), ry(0.349), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.143), ry(0.322), rx(0.161), ry(0.349), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.786), ry(0.295), rx(0.804), ry(0.322), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.42), ry(0.268), rx(0.429), ry(0.282), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.411), ry(0.483), rx(0.42), ry(0.497), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.75), ry(0.913), rx(0.768), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.768), ry(0.913), rx(0.786), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.786), ry(0.913), rx(0.804), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.732), ry(0.913), rx(0.75), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.714), ry(0.913), rx(0.732), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.696), ry(0.913), rx(0.714), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.679), ry(0.913), rx(0.696), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.661), ry(0.913), rx(0.679), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.643), ry(0.913), rx(0.661), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.625), ry(0.913), rx(0.643), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.607), ry(0.913), rx(0.625), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.589), ry(0.913), rx(0.607), ry(0.94), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.536), ry(0.295), rx(0.554), ry(0.322), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.562), ry(0.081), rx(0.58), ry(0.107), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.821), ry(0.282), rx(0.839), ry(0.309), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.866), ry(0.403), rx(0.884), ry(0.43), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.92), ry(0.376), rx(0.929), ry(0.389), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.821), ry(0.523), rx(0.83), ry(0.537), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.929), ry(0.631), rx(0.938), ry(0.644), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.786), ry(0.591), rx(0.795), ry(0.604), cantidad=1, color='#7f1d1d', rotacion=0),
+            Pinchos(rx(0.295), ry(0.027), rx(0.304), ry(0.04), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.509), ry(0.027), rx(0.518), ry(0.04), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.518), ry(0.027), rx(0.527), ry(0.04), cantidad=1, color='#7f1d1d', rotacion=180),
+            Pinchos(rx(0.527), ry(0.027), rx(0.536), ry(0.04), cantidad=1, color='#7f1d1d', rotacion=180),
         ]
 
         self.pisos_fragiles = [
-            PisoFragil(rx(0.225), ry(0.188), rx(0.443), ry(0.203), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
-            PisoFragil(rx(0.882), ry(0.631), rx(0.982), ry(0.646), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
-            PisoFragil(rx(0.718), ry(0.369), rx(0.855), ry(0.385), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
+            PisoFragil(rx(0.107), ry(0.846), rx(0.152), ry(0.859), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
+            PisoFragil(rx(0.188), ry(0.725), rx(0.232), ry(0.738), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
+            PisoFragil(rx(0.857), ry(0.765), rx(0.938), ry(0.779), nombres_que_rompen=('fu', 'fusion'), color='#0ea5e9', borde='#bae6fd'),
         ]
 
         self.barreras = [
             # barrera #1 jugador=fi
-            Barrera(rx(0.444), ry(0.008), rx(0.458), ry(0.18), color_relleno='#ef4444', color_borde='#fecaca'),
-            # barrera #2 jugador=fu
-            Barrera(rx(0.046), ry(0.532), rx(0.064), ry(0.575), color_relleno='#eab308', color_borde='#fef08a'),
+            Barrera(rx(0.607), ry(0.604), rx(0.688), ry(0.617), color_relleno='#ef4444', color_borde='#fecaca'),
+            # barrera #2 jugador=fi
+            Barrera(rx(0.125), ry(0.188), rx(0.134), ry(0.295), color_relleno='#ef4444', color_borde='#fecaca'),
             # barrera #3 jugador=fu
-            Barrera(rx(0.545), ry(0.542), rx(0.647), ry(0.557), color_relleno='#eab308', color_borde='#fef08a'),
-            # barrera #4 jugador=fi
-            Barrera(rx(0.891), ry(0.185), rx(0.982), ry(0.2), color_relleno='#ef4444', color_borde='#fecaca'),
+            Barrera(rx(0.705), ry(0.04), rx(0.714), ry(0.054), color_relleno='#eab308', color_borde='#fef08a'),
+            # barrera #4 jugador=fu
+            Barrera(rx(0.884), ry(0.268), rx(0.929), ry(0.282), color_relleno='#eab308', color_borde='#fef08a'),
             # barrera #5 jugador=fufi
-            Barrera(rx(0.782), ry(0.677), rx(0.864), ry(0.708), color_relleno='#fb923c', color_borde='#ffedd5'),
+            Barrera(rx(0.821), ry(0.644), rx(0.848), ry(0.658), color_relleno='#fb923c', color_borde='#ffedd5'),
+            # barrera #6 jugador=fi
+            Barrera(rx(0.054), ry(0.161), rx(0.062), ry(0.174), color_relleno='#ef4444', color_borde='#fecaca'),
+            # barrera #7 jugador=fu
+            Barrera(rx(0.589), ry(0.282), rx(0.625), ry(0.295), color_relleno='#eab308', color_borde='#fef08a'),
+            # barrera #8 jugador=fufi
+            Barrera(rx(0.589), ry(0.387), rx(0.616), ry(0.4), color_relleno='#fb923c', color_borde='#ffedd5'),
         ]
 
         self.placas = [
-            # placa jugador=fi -> barrera #1
-            PlacaPresion(rx(0.041), ry(0.898), rx(0.089), ry(0.914), nombre_requerido='fi', color_base='#ef4444', color_activa='#ef4444', barrera_objetivo=self.barreras[0], un_solo_uso=True),
-            # placa jugador=fu -> barrera #2
-            PlacaPresion(rx(0.374), ry(0.138), rx(0.405), ry(0.157), nombre_requerido='fu', color_base='#eab308', color_activa='#eab308', barrera_objetivo=self.barreras[1], un_solo_uso=True),
-            # placa jugador=fu -> barrera #3
-            PlacaPresion(rx(0.736), ry(0.169), rx(0.773), ry(0.185), nombre_requerido='fu', color_base='#eab308', color_activa='#eab308', barrera_objetivo=self.barreras[2], un_solo_uso=True),
-            # placa jugador=fi -> barrera #4
-            PlacaPresion(rx(0.909), ry(0.615), rx(0.945), ry(0.631), nombre_requerido='fi', color_base='#ef4444', color_activa='#ef4444', barrera_objetivo=self.barreras[3], un_solo_uso=True),
             # placa jugador=fufi -> barrera #5
-            PlacaPresion(rx(0.791), ry(0.354), rx(0.836), ry(0.369), nombre_requerido='fusion', color_base='#fb923c', color_activa='#fb923c', barrera_objetivo=self.barreras[4], un_solo_uso=True),
+            PlacaPresion(rx(0.196), ry(0.295), rx(0.223), ry(0.309), nombre_requerido='fusion', color_base='#fb923c', color_activa='#fb923c', barrera_objetivo=self.barreras[4], un_solo_uso=True),
+            # placa jugador=fi -> barrera #2
+            PlacaPresion(rx(0.571), ry(0.054), rx(0.598), ry(0.067), nombre_requerido='fi', color_base='#ef4444', color_activa='#ef4444', barrera_objetivo=self.barreras[1], un_solo_uso=True),
+            # placa jugador=fu -> barrera #3
+            PlacaPresion(rx(0.455), ry(0.591), rx(0.482), ry(0.604), nombre_requerido='fu', color_base='#eab308', color_activa='#eab308', barrera_objetivo=self.barreras[2], un_solo_uso=True),
+            # placa jugador=fu -> barrera #4
+            PlacaPresion(rx(0.366), ry(0.107), rx(0.402), ry(0.121), nombre_requerido='fu', color_base='#eab308', color_activa='#eab308', barrera_objetivo=self.barreras[3], un_solo_uso=True),
+            # placa jugador=fi -> barrera #1
+            PlacaPresion(rx(0.08), ry(0.148), rx(0.098), ry(0.161), nombre_requerido='fi', color_base='#ef4444', color_activa='#ef4444', barrera_objetivo=self.barreras[0], un_solo_uso=True),
+            # placa jugador=fi -> barrera #6
+            PlacaPresion(rx(0.098), ry(0.148), rx(0.107), ry(0.161), nombre_requerido='fi', color_base='#ef4444', color_activa='#ef4444', barrera_objetivo=self.barreras[5], un_solo_uso=True),
+            # placa jugador=fu -> barrera #7
+            PlacaPresion(rx(0.366), ry(0.107), rx(0.402), ry(0.121), nombre_requerido='fu', color_base='#eab308', color_activa='#eab308', barrera_objetivo=self.barreras[6], un_solo_uso=True),
+            # placa jugador=fufi -> barrera #8
+            PlacaPresion(rx(0.196), ry(0.295), rx(0.223), ry(0.309), nombre_requerido='fusion', color_base='#fb923c', color_activa='#fb923c', barrera_objetivo=self.barreras[7], un_solo_uso=True),
         ]
 
-        self.puerta = Puerta(rx(0.809), ry(0.785), rx(0.845), ry(0.923), color_borde='#78350f', color_cerrada='#a56c43', color_abierta='#ffffff', grosor_borde=3)
+        self.puerta = Puerta(rx(0.848), ry(0.805), rx(0.902), ry(0.94), color_borde='#78350f', color_cerrada='#a56c43', color_abierta='#ffffff', grosor_borde=3)
 
         self._generar_estrellas(65)
 
@@ -180,54 +225,58 @@ class Nivel3:
         for piso in self.pisos_fragiles:
             if not piso.roto:
                 superficies.append((piso.x1, piso.y1, piso.x2))
+        for b in self.barreras:
+            if not b.destruida and (b.x2 - b.x1) >= (b.y2 - b.y1):
+                superficies.append((b.x1, b.y1, b.x2))
         return superficies
 
     def _resolver_colisiones_solidas(self):
         activas = self.jugadores.bolas_activas()
         for bola in activas:
+            r = bola.radio
+            prev_x = getattr(bola, 'prev_x', bola.x)
+            prev_y = getattr(bola, 'prev_y', bola.y)
             for x1, y1, x2, y2 in self.plataformas_solidas:
-                dentro_x = bola.x + bola.radio > x1 and bola.x - bola.radio < x2
+                dentro_x = bola.x + r > x1 and bola.x - r < x2
                 if dentro_x and bola.vy < 0:
-                    cabeza_anterior = bola.y - bola.radio - bola.vy
-                    cabeza_actual = bola.y - bola.radio
+                    cabeza_anterior = prev_y - r
+                    cabeza_actual = bola.y - r
                     if cabeza_anterior >= y2 - 6 and cabeza_actual <= y2:
-                        bola.y = y2 + bola.radio + 1
+                        bola.y = y2 + r
                         bola.vy = 0.0
                         continue
-                cruza_y = bola.y + bola.radio > y1 + 10 and bola.y - bola.radio < y2 - 8
+                cruza_y = bola.y + r > y1 + 8 and bola.y - r < y2 - 6
                 if cruza_y and dentro_x:
-                    dist_izq = abs((bola.x + bola.radio) - x1)
-                    dist_der = abs(x2 - (bola.x - bola.radio))
-                    if dist_izq < dist_der:
-                        bola.x = x1 - bola.radio - 1
+                    if prev_x + r <= x1 + 6 or abs((bola.x + r) - x1) < abs(x2 - (bola.x - r)):
+                        bola.x = x1 - r
                     else:
-                        bola.x = x2 + bola.radio + 1
+                        bola.x = x2 + r
+                    if hasattr(bola, 'vx'):
+                        bola.vx = 0.0
 
-        for bola in activas:
             for b in self.barreras:
-                if b.destruida:
-                    continue
-                cruza_y = bola.y + bola.radio > b.y1 + 4 and bola.y - bola.radio < b.y2 - 2
-                if not cruza_y:
-                    continue
-                toca_x = bola.x + bola.radio > b.x1 and bola.x - bola.radio < b.x2
-                if toca_x:
-                    dist_izq = abs((bola.x + bola.radio) - b.x1)
-                    dist_der = abs(b.x2 - (bola.x - bola.radio))
-                    if dist_izq < dist_der:
-                        bola.x = b.x1 - bola.radio - 1
-                    else:
-                        bola.x = b.x2 + bola.radio + 1
+                b.resolver_colision(bola)
 
-        for bola in activas:
-            if bola.x - bola.radio < 0:
-                bola.x = bola.radio
-            elif bola.x + bola.radio > self.w:
-                bola.x = self.w - bola.radio
-            if bola.y - bola.radio < 0:
-                bola.y = bola.radio
+            if bola.x - r < 0:
+                bola.x = r
+                if hasattr(bola, 'vx'):
+                    bola.vx = 0.0
+            elif bola.x + r > self.w:
+                bola.x = self.w - r
+                if hasattr(bola, 'vx'):
+                    bola.vx = 0.0
+
+            if bola.y - r < 0:
+                bola.y = r
                 if bola.vy < 0:
-                    bola.vy = 0
+                    bola.vy = 0.0
+            elif bola.y + r > self.h:
+                bola.y = self.h - r
+                if bola.vy > 0:
+                    bola.vy = 0.0
+
+            bola.prev_x = bola.x
+            bola.prev_y = bola.y
 
     def mostrar(self):
         self.ocultar()
