@@ -5,7 +5,7 @@ from niveles.nivel1 import Nivel1
 from niveles.nivel2 import Nivel2
 from niveles.nivel3 import Nivel3
 from niveles.nivel4 import Nivel4
-from controles import controles_fu, controles_fi
+from controles import _mando, controles_fi, controles_fu, fusion_pulsada_mando
 
 
 class App:
@@ -232,10 +232,12 @@ class App:
         self.teclas.discard(evento.keysym.lower())
 
     def bucle(self):
+        _mando.actualizar_frame()
+
         if self.modo == "menu":
             self.menu.actualizar()
         elif self.modo == "nivel" and self.nivel_actual is not None and not self.nivel_completado:
-            if self.controles_fu.accion_pulsada_mando() or self.controles_fi.accion_pulsada_mando():
+            if fusion_pulsada_mando():
                 self.nivel_actual.jugadores.alternar_division(self.canvas)
             self.nivel_actual.actualizar()
             if self._toco_puerta(self.nivel_actual):

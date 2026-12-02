@@ -21,11 +21,14 @@ class _XINPUT_STATE(ctypes.Structure):
     ]
 
 
-_XINPUT_DPAD_UP = 0x0001
-_XINPUT_DPAD_DOWN = 0x0002
-_XINPUT_DPAD_LEFT = 0x0004
-_XINPUT_DPAD_RIGHT = 0x0008
-_XINPUT_A = 0x1000
+_DPAD_UP = 0x0001
+_DPAD_DOWN = 0x0002
+_DPAD_LEFT = 0x0004
+_DPAD_RIGHT = 0x0008
+_BTN_A = 0x1000
+_BTN_B = 0x2000
+_BTN_X = 0x4000
+_BTN_Y = 0x8000
 
 
 def _cargar_xinput():
@@ -45,68 +48,57 @@ def _cargar_xinput():
 _xinput = _cargar_xinput()
 
 
-class _LectorXbox:
-    def __init__(self, puerto=0, deadzone=8000, umbral_gatillo=60):
+class _EstadoMando:
+    def __init__(self, puerto=0, umbral_gatillo=60):
         self.puerto = puerto
-        self.deadzone = deadzone
         self.umbral_gatillo = umbral_gatillo
         self._gatillo_prev = False
+        self._ultimo_packet = None
+        self._gp = None
 
-    def _leer_gamepad(self):
+    def actualizar_frame(self):
         if _xinput is None:
-            return None
+            self._gp = None
+            return
         estado = _XINPUT_STATE()
         if _xinput.XInputGetState(self.puerto, ctypes.byref(estado)) == 0:
-            return estado.Gamepad
-        return None
+            self._gp = estado.Gamepad
+        else:
+            self._gp = None
+            self._gatillo_prev = False
 
-    def leer_estado(self):
-        activas = set()
-        gp = self._leer_gamepad()
-        if gp is None:
-            return activas
+    def gp(self):
+        return self._gp
 
-        if gp.wButtons & _XINPUT_DPAD_LEFT or gp.sThumbLX < -self.deadzone:
-            activas.add("izq")
-        if gp.wButtons & _XINPUT_DPAD_RIGHT or gp.sThumbLX > self.deadzone:
-            activas.add("der")
-        if gp.wButtons & _XINPUT_DPAD_UP or gp.sThumbLY > self.deadzone:
-            activas.add("arr")
-        if gp.wButtons & _XINPUT_DPAD_DOWN or gp.sThumbLY < -self.deadzone:
-            activas.add("aba")
-        if gp.wButtons & _XINPUT_A:
-            activas.add("saltar")
-        if gp.bLeftTrigger > self.umbral_gatillo or gp.bRightTrigger > self.umbral_gatillo:
-            activas.add("accion")
-
-        return activas
-
-    def accion_recien_pulsada(self):
-        gp = self._leer_gamepad()
-        if gp is None:
+    def gatillo_recien_pulsado(self):
+        if self._gp is None:
             self._gatillo_prev = False
             return False
-
         actual = (
-            gp.bLeftTrigger > self.umbral_gatillo
-            or gp.bRightTrigger > self.umbral_gatillo
+            self._gp.bLeftTrigger > self.umbral_gatillo
+            or self._gp.bRightTrigger > self.umbral_gatillo
         )
         recien = actual and not self._gatillo_prev
         self._gatillo_prev = actual
         return recien
 
 
-_lector_xbox = _LectorXbox()
+_mando = _EstadoMando()
+
+
+def fusion_pulsada_mando():
+    return _mando.gatillo_recien_pulsado()
 
 
 class Controles:
-    def __init__(self, izq, der, arr, aba, accion=None, usar_mando=True):
+    def __init__(self, izq, der, arr, aba, accion=None, modo_mando=None):
         self.izq = izq
         self.der = der
         self.arr = arr
         self.aba = aba
         self.accion = accion
-        self.usar_mando = usar_mando
+        # "cruceta" para fu, "letras" para fi, None para solo teclado
+        self.modo_mando = modo_mando
 
     def mover_x(self, teclas):
         dx = 0
@@ -115,12 +107,18 @@ class Controles:
         if self.der in teclas:
             dx += 1
 
-        if self.usar_mando:
-            mando = _lector_xbox.leer_estado()
-            if "izq" in mando:
-                dx -= 1
-            if "der" in mando:
-                dx += 1
+        gp = _mando.gp()
+        if gp is not None:
+            if self.modo_mando == "cruceta":
+                if gp.wButtons & _DPAD_LEFT:
+                    dx -= 1
+                if gp.wButtons & _DPAD_RIGHT:
+                    dx += 1
+            elif self.modo_mando == "letras":
+                if gp.wButtons & _BTN_X:
+                    dx -= 1
+                if gp.wButtons & _BTN_B:
+                    dx += 1
 
         return max(-1, min(1, dx))
 
@@ -131,20 +129,21 @@ class Controles:
         if self.aba in teclas:
             dy += 1
 
-        if self.usar_mando:
-            mando = _lector_xbox.leer_estado()
-            if "arr" in mando or "saltar" in mando:
-                dy -= 1
-            if "aba" in mando:
-                dy += 1
+        gp = _mando.gp()
+        if gp is not None:
+            if self.modo_mando == "cruceta":
+                if gp.wButtons & _DPAD_UP:
+                    dy -= 1
+                if gp.wButtons & _DPAD_DOWN:
+                    dy += 1
+            elif self.modo_mando == "letras":
+                if gp.wButtons & _BTN_Y:
+                    dy -= 1
+                if gp.wButtons & _BTN_A:
+                    dy += 1
 
         return max(-1, min(1, dy))
 
-    def accion_pulsada_mando(self):
-        if not self.usar_mando:
-            return False
-        return _lector_xbox.accion_recien_pulsada()
 
-
-controles_fu = Controles("a", "d", "w", "s", accion="e", usar_mando=True)
-controles_fi = Controles("left", "right", "up", "down", accion="e", usar_mando=True)
+controles_fu = Controles("a", "d", "w", "s", accion="e", modo_mando="cruceta")
+controles_fi = Controles("left", "right", "up", "down", accion="e", modo_mando="letras")
