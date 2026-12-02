@@ -29,6 +29,16 @@ class Bola:
             self.vy = SALTO_BASE * self.multiplicador_salto
             self.en_suelo = False
 
+    def mover_horizontal_controles(self, teclas, controles):
+        dx = controles.mover_x(teclas)
+        self.x += dx * self.velocidad
+
+    def intentar_saltar_controles(self, teclas, controles):
+        # mover_y devuelve <= -1 cuando se pulsa arriba o el botón de salto asignado
+        if controles.mover_y(teclas) < 0 and self.en_suelo:
+            self.vy = SALTO_BASE * self.multiplicador_salto
+            self.en_suelo = False
+
     def aplicar_gravedad(self, suelo_y, superficies=None):
         self.vy += GRAVEDAD
         anterior_y = self.y
@@ -39,16 +49,6 @@ class Bola:
             self.y = suelo_y - self.radio
             self.vy = 0.0
             self.en_suelo = True
-
-        if superficies:
-            for x1, y1, x2 in superficies:
-                dentro_x = self.x + self.radio >= x1 and self.x - self.radio <= x2
-                venia_arriba = anterior_y + self.radio <= y1 + 8
-                cruzo_techo = self.y + self.radio >= y1
-                if dentro_x and venia_arriba and cruzo_techo and self.vy >= 0:
-                    self.y = y1 - self.radio
-                    self.vy = 0.0
-                    self.en_suelo = True
 
         if superficies:
             for x1, y1, x2 in superficies:
@@ -144,18 +144,25 @@ class SistemaJugadores:
 
     def actualizar(self, teclas, suelo_y, canvas=None, superficies=None):
         if not self.dividido:
-            izq = self.controles_fu.izq if self.controles_fu.izq in teclas else self.controles_fi.izq
-            der = self.controles_fu.der if self.controles_fu.der in teclas else self.controles_fi.der
-            self.fusion.mover_horizontal(teclas, izq, der)
-            self.fusion.intentar_saltar(teclas, (self.controles_fu.arr, self.controles_fi.arr))
+            dx_fu = self.controles_fu.mover_x(teclas)
+            dx_fi = self.controles_fi.mover_x(teclas)
+            dx = max(-1, min(1, dx_fu + dx_fi))
+            self.fusion.x += dx * self.fusion.velocidad
+
+            dy_fu = self.controles_fu.mover_y(teclas)
+            dy_fi = self.controles_fi.mover_y(teclas)
+            if (dy_fu < 0 or dy_fi < 0) and self.fusion.en_suelo:
+                self.fusion.vy = SALTO_BASE * self.fusion.multiplicador_salto
+                self.fusion.en_suelo = False
+
             self.fusion.aplicar_gravedad(suelo_y, superficies)
         else:
-            self.fu.mover_horizontal(teclas, self.controles_fu.izq, self.controles_fu.der)
-            self.fu.intentar_saltar(teclas, (self.controles_fu.arr,))
+            self.fu.mover_horizontal_controles(teclas, self.controles_fu)
+            self.fu.intentar_saltar_controles(teclas, self.controles_fu)
             self.fu.aplicar_gravedad(suelo_y, superficies)
 
-            self.fi.mover_horizontal(teclas, self.controles_fi.izq, self.controles_fi.der)
-            self.fi.intentar_saltar(teclas, (self.controles_fi.arr,))
+            self.fi.mover_horizontal_controles(teclas, self.controles_fi)
+            self.fi.intentar_saltar_controles(teclas, self.controles_fi)
             self.fi.aplicar_gravedad(suelo_y, superficies)
 
             if canvas is not None:
