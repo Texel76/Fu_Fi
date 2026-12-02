@@ -235,6 +235,8 @@ class App:
         if self.modo == "menu":
             self.menu.actualizar()
         elif self.modo == "nivel" and self.nivel_actual is not None and not self.nivel_completado:
+            if self.controles_fu.accion_pulsada_mando() or self.controles_fi.accion_pulsada_mando():
+                self.nivel_actual.jugadores.alternar_division(self.canvas)
             self.nivel_actual.actualizar()
             if self._toco_puerta(self.nivel_actual):
                 self.mostrar_completado()
