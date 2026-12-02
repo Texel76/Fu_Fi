@@ -30,7 +30,7 @@ class Nivel3:
             controles_fi=self.app.controles_fi,
         )
 
-        self.timer = Timer(rx(0.438), ry(0.054), rx(0.527), ry(0.099), segundos_limite=60)
+        self.timer = Timer(rx(0.438), ry(0.054), rx(0.527), ry(0.099), segundos_limite=80)
 
         self.plataformas_solidas = [
             (rx(0.0), ry(0.0), rx(0.045), ry(1.02)),
