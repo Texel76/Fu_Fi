@@ -30,6 +30,18 @@ _BTN_B = 0x2000
 _BTN_X = 0x4000
 _BTN_Y = 0x8000
 
+# Zona muerta de los joysticks (el rango va de -32768 a 32767)
+_ZONA_MUERTA = 12000
+
+
+def _eje(valor):
+    """Convierte un eje analógico en -1, 0 o 1 (con zona muerta)."""
+    if valor < -_ZONA_MUERTA:
+        return -1
+    if valor > _ZONA_MUERTA:
+        return 1
+    return 0
+
 
 def _cargar_xinput():
     if not sys.platform.startswith("win"):
@@ -114,11 +126,13 @@ class Controles:
                     dx -= 1
                 if gp.wButtons & _DPAD_RIGHT:
                     dx += 1
+                dx += _eje(gp.sThumbLX)      # palanca izquierda
             elif self.modo_mando == "letras":
                 if gp.wButtons & _BTN_X:
                     dx -= 1
                 if gp.wButtons & _BTN_B:
                     dx += 1
+                dx += _eje(gp.sThumbRX)      # palanca derecha
 
         return max(-1, min(1, dx))
 
@@ -136,11 +150,13 @@ class Controles:
                     dy -= 1
                 if gp.wButtons & _DPAD_DOWN:
                     dy += 1
+                dy -= _eje(gp.sThumbLY)      # palanca izquierda (arriba = +)
             elif self.modo_mando == "letras":
                 if gp.wButtons & _BTN_Y:
                     dy -= 1
                 if gp.wButtons & _BTN_A:
                     dy += 1
+                dy -= _eje(gp.sThumbRY)      # palanca derecha (arriba = +)
 
         return max(-1, min(1, dy))
 
